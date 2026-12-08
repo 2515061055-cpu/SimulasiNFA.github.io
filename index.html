@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulasi ε-NFA ke NFA tanpa ε: Login Akun</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<h1>Proses login akun: ε-NFA diubah menjadi NFA tanpa ε</h1>
+<p class="muted">Mesin login dimodelkan sebagai ε-NFA. Transisi ε adalah langkah otomatis yang tidak membutuhkan input pengguna. Setelah itu mesin dikonversi menjadi NFA tanpa ε, dan keduanya dijalankan berdampingan pada setiap login.</p>
+</header>
+
+<section class="card">
+<h2>Model ε-NFA login</h2>
+<p class="muted">Alfabet Σ = {u, p, s, o}: u = username terdaftar, p = password benar, s = password salah, o = kode OTP benar. Garis putus-putus menandakan transisi ε. Lingkaran ganda menandakan state final.</p>
+<div class="row"><button id="mEps" class="on">ε-NFA asli</button><button id="mNfa">NFA tanpa ε (hasil konversi)</button></div>
+<div class="scroll"><svg id="g" viewBox="0 50 720 215" role="img" aria-label="Diagram automata login"></svg></div>
+<div id="legend" class="row"></div>
+</section>
+
+<section class="card">
+<h2>Login akun</h2>
+<p class="muted">Isi form seperti login biasa. Setiap isian diperiksa oleh mesin: username terdaftar menghasilkan u, password benar menghasilkan p, password salah menghasilkan s, dan kode OTP benar menghasilkan o. Akun uji: budi dengan password rahasia, dan siti dengan password sandi123. Kode OTP untuk semua akun: 123456.</p>
+<form id="form"></form>
+<div id="status" class="status"></div>
+<div class="row"><button id="reset">Mulai ulang</button><span id="cons" class="muted"></span></div>
+<p class="muted" style="margin-top:12px">State aktif pada layar login:</p>
+<div id="cur"></div>
+<div class="scroll"><table id="trace"></table></div>
+<div class="row muted">Uji string simbol (memeriksa bahasa NFA):
+<input id="txt" placeholder="misalnya usp o" maxlength="40" aria-label="String simbol">
+<button id="run">Uji</button>
+</div>
+<p id="strres" class="mono" style="margin-top:6px"></p>
+</section>
+
+<section class="card">
+<h2>Proses konversi</h2>
+<p class="muted">ECLOSE(q) adalah semua state yang bisa dicapai dari q lewat transisi ε saja, termasuk q sendiri. Transisi NFA tanpa ε dihitung dengan δ′(q,a) = ECLOSE(δ(ECLOSE(q), a)). Himpunan final baru F′ berisi setiap q yang ECLOSE(q)-nya memuat state final.</p>
+<div class="scroll"><table id="ec"></table></div>
+<div class="scroll"><table id="cv"></table></div>
+<p id="fp" class="mono" style="margin-top:12px"></p>
+<p id="der" class="mono muted" style="margin-top:8px"></p>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
